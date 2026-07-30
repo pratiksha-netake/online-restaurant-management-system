@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Restaurants</title>
+
+    <link rel="stylesheet" href="/css/user-style.css">
+    <link rel="stylesheet" href="/css/restaurant-list.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<header>
+
+    <a href="/user-home.html" class="back-btn">← Back</a>
+
+    <div class="logo">
+        FoodExpress
+    </div>
+
+    <nav>
+
+        <a href="/user-home.html">Home</a>
+        <a href="restaurants-list.html">Restaurants</a>
+        <a href="shopping-cart.html">Cart</a>
+        <a href="my-orders.html">My Orders</a>
+
+    </nav>
+
+</header>
+
+<section class="search-section">
+
+    <h2>Discover Restaurants</h2>
+
+    <div class="search-box">
+
+        <input
+            id="keyword"
+            type="text"
+            placeholder="Search restaurant...">
+
+        <button onclick="searchRestaurants()">
+            Search
+        </button>
+
+    </div>
+
+</section>
+
+<section>
+
+    <div
+        id="restaurantContainer"
+        class="restaurant-grid">
+
+    </div>
+
+</section>
+
+<footer>
+
+    © 2026 FoodExpress
+
+</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/user-api.js"></script>
+<script src="/js/restaurant-list.js"></script>
+
+</body>
+</html>

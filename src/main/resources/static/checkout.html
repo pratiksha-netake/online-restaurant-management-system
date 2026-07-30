@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Checkout</title>
+
+<link rel="stylesheet" href="../css/user-style.css">
+<link rel="stylesheet" href="../css/checkout.css">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<a href="shopping-cart.html"
+class="back-btn">
+
+← Back
+
+</a>
+
+
+<div class="logo">
+FoodExpress
+</div>
+
+
+</header>
+
+
+
+<section class="checkout-container">
+
+
+<h1>
+Checkout
+</h1>
+
+
+
+<div class="checkout-box">
+
+
+<h2>
+Delivery Address
+</h2>
+
+
+<textarea
+id="address"
+placeholder="Enter delivery address">
+</textarea>
+
+
+
+<h2>
+Order Summary
+</h2>
+
+
+<div id="orderSummary">
+
+Loading...
+
+</div>
+
+
+
+<h2>
+Payment Method
+</h2>
+
+
+<select id="paymentMethod">
+
+<option>
+Cash On Delivery
+</option>
+
+
+<option>
+UPI
+</option>
+
+
+<option>
+Card
+</option>
+
+
+</select>
+
+
+
+<button
+onclick="placeOrder()">
+
+Place Order
+
+</button>
+
+
+</div>
+
+
+</section>
+
+
+
+<script src="../js/api.js"></script>
+<script src="../js/user-api.js"></script>
+<script src="../js/checkout.js"></script>
+
+
+</body>
+
+</html>

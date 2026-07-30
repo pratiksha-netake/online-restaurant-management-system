@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+
+<title>
+Add Review
+</title>
+
+
+
+<link rel="stylesheet"
+href="../css/user-style.css">
+
+
+<link rel="stylesheet"
+href="../css/add-review.css">
+
+
+</head>
+
+
+
+<body>
+
+
+
+<header>
+
+
+<a href="my-orders.html"
+class="back-btn">
+
+← Back
+
+</a>
+
+
+
+<div class="logo">
+
+FoodExpress
+
+</div>
+
+
+
+</header>
+
+
+
+
+
+
+<section class="review-container">
+
+
+<h1>
+
+Give Your Review
+
+</h1>
+
+
+
+
+<div class="review-box">
+
+
+
+<label>
+
+Restaurant ID
+
+</label>
+
+
+<input
+
+type="number"
+
+id="restaurantId"
+
+placeholder="Enter Restaurant ID">
+
+
+<br>
+
+
+
+
+
+<label>
+
+Rating
+
+</label>
+
+
+
+<select id="rating">
+
+
+<option value="5">
+
+⭐⭐⭐⭐⭐ Excellent
+
+</option>
+
+
+<option value="4">
+
+⭐⭐⭐⭐ Good
+
+</option>
+
+
+<option value="3">
+
+⭐⭐⭐ Average
+
+</option>
+
+
+<option value="2">
+
+⭐⭐ Poor
+
+</option>
+
+
+<option value="1">
+
+⭐ Bad
+
+</option>
+
+
+</select>
+
+
+
+
+
+<label>
+
+Comment
+
+</label>
+
+
+
+<textarea
+
+id="comment"
+
+placeholder="Write your experience">
+
+</textarea>
+
+
+
+
+
+
+<button onclick="submitReview()">
+
+Submit Review
+
+</button>
+
+
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<script src="../js/api.js"></script>
+
+<script src="../js/add-review.js"></script>
+
+
+</body>
+
+
+</html>

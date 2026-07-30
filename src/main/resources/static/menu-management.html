@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Menu Management</title>
+
+    <link rel="stylesheet" href="css/menu.css">
+
+</head>
+
+<body>
+
+<a href="index.html" class="back-btn">← Back</a>
+
+<div class="container">
+
+    <h1>Menu Management</h1>
+
+    <input type="hidden" id="id">
+
+    <div class="form">
+
+        <input
+                type="text"
+                id="name"
+                placeholder="Food Name">
+
+        <input
+                type="text"
+                id="description"
+                placeholder="Description">
+
+        <input
+                type="number"
+                id="price"
+                placeholder="Price">
+
+        <input
+                type="text"
+                id="category"
+                placeholder="Category">
+
+        <input
+                type="number"
+                id="restaurantId"
+                placeholder="Restaurant ID">
+
+        <input
+                type="text"
+                id="imageUrl"
+                placeholder="Image URL">
+
+        <select id="isVeg">
+
+            <option value="true">Veg</option>
+
+            <option value="false">Non Veg</option>
+
+        </select>
+
+        <select id="isAvailable">
+
+            <option value="true">Available</option>
+
+            <option value="false">Unavailable</option>
+
+        </select>
+
+        <button onclick="saveMenu()">
+
+            Save Menu Item
+
+        </button>
+
+    </div>
+
+    <br>
+
+    <div class="preview">
+
+        <img
+                id="previewImage"
+                src="https://via.placeholder.com/350x220?text=Food+Image"
+                alt="Food Image">
+
+    </div>
+
+    <br>
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Image</th>
+
+            <th>Name</th>
+
+            <th>Category</th>
+
+            <th>Price</th>
+
+            <th>Restaurant ID</th>
+
+            <th>Veg</th>
+
+            <th>Available</th>
+
+            <th>Actions</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody id="menuTable">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/menu.js"></script>
+
+</body>
+
+</html>

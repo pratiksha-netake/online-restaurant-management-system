@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Management</title>
+
+    <link rel="stylesheet" href="css/order.css">
+
+</head>
+
+<body>
+
+<a href="index.html" class="back-btn">
+    ← Back
+</a>
+
+<div class="container">
+
+    <h1>Order Management</h1>
+
+    <div class="search-box">
+
+        <input
+            type="number"
+            id="userId"
+            placeholder="Search By User ID">
+
+        <button onclick="loadOrders()">
+            Search
+        </button>
+
+        <button onclick="loadAllOrders()">
+            View All
+        </button>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th>Order ID</th>
+            <th>User ID</th>
+            <th>Restaurant</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Address</th>
+            <th>Date</th>
+            <th>Action</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody id="orderTable">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/order.js"></script>
+
+</body>
+</html>

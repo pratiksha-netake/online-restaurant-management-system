@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodExpress</title>
+
+    <link rel="stylesheet" href="css/user-style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo">
+            🍽 FoodExpress
+        </div>
+
+        <nav>
+
+            <a href="user-home.html">Home</a>
+
+            <a href="/restaurants-list.html">Restaurants</a>
+
+            <a href="/shopping-cart.html">Cart</a>
+
+            <a href="/my-orders.html">My Orders</a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Delicious Food Delivered To Your Door</h1>
+
+            <p>
+                Discover restaurants, explore categories and order your favourite meals.
+            </p>
+
+            <a href="/restaurants-list.html">
+
+                <button class="hero-btn">
+
+                    Order Now
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= SEARCH ================= -->
+
+    <section class="search-section">
+
+        <input
+            type="text"
+            id="keyword"
+            placeholder="Search restaurants...">
+
+        <button onclick="searchRestaurants()">
+
+            Search
+
+        </button>
+
+    </section>
+
+
+
+    <!-- ================= FOOD CATEGORIES ================= -->
+
+    <section class="section">
+
+        <div class="section-header">
+
+            <h2>🍕 Food Categories</h2>
+
+        </div>
+
+        <div
+            id="categoryContainer"
+            class="horizontal-slider">
+
+            <!-- Loaded from home-page.js -->
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= POPULAR RESTAURANTS ================= -->
+
+    <section class="section">
+
+        <div class="section-header">
+
+            <h2>🏨 Popular Restaurants</h2>
+
+        </div>
+
+        <div
+            id="restaurantContainer"
+            class="horizontal-slider">
+
+            <!-- Loaded from home-page.js -->
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= WHY CHOOSE US ================= -->
+
+    <section class="features">
+
+        <div class="feature-card">
+
+            🚚
+
+            <h3>Fast Delivery</h3>
+
+            <p>
+                Fresh food delivered quickly.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            🍽
+
+            <h3>Best Restaurants</h3>
+
+            <p>
+                Discover popular restaurants near you.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            ⭐
+
+            <h3>Quality Food</h3>
+
+            <p>
+                Delicious meals prepared with care.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+
+            © 2026 FoodExpress | All Rights Reserved
+
+        </p>
+
+    </footer>
+
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+	<script src="js/api.js"></script>
+    <script src="js/user-api.js"></script>
+
+   
+
+</body>
+
+</html>

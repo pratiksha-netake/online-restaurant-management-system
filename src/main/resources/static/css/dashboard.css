@@ -1,0 +1,87 @@
+body{
+
+background:#f5f5f5;
+font-family:Poppins,sans-serif;
+padding:30px;
+
+}
+
+.dashboard h1{
+
+margin-bottom:30px;
+
+}
+
+.cards{
+
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+
+}
+
+/* Back Button */
+
+.back-btn{
+    display:inline-block;
+    margin:20px;
+    padding:12px 24px;
+    background:#FC8019;
+    color:#fff;
+    text-decoration:none;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.back-btn:hover{
+    background:#ff6200;
+}
+
+.card{
+
+padding:30px;
+border-radius:15px;
+color:white;
+text-align:center;
+box-shadow:0 10px 20px rgba(0,0,0,.15);
+
+}
+
+.card h2{
+
+font-size:45px;
+
+}
+
+.card p{
+
+margin-top:10px;
+font-size:20px;
+
+}
+
+.orange{
+
+background:#FC8019;
+
+}
+
+.green{
+
+background:#27ae60;
+
+}
+
+.blue{
+
+background:#3498db;
+
+}
+
+.red{
+
+background:#e74c3c;
+
+}

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Restaurant Management</title>
+
+    <link rel="stylesheet" href="css/restaurant.css">
+
+</head>
+
+<body>
+
+<a href="index.html" class="back-btn">← Back</a>
+
+<div class="container">
+
+    <h1>Restaurant Management</h1>
+
+    <input type="hidden" id="id">
+
+    <div class="form">
+
+        <input
+                type="text"
+                id="name"
+                placeholder="Restaurant Name">
+
+        <input
+                type="text"
+                id="description"
+                placeholder="Description">
+
+        <input
+                type="text"
+                id="phone"
+                placeholder="Phone Number">
+
+        <input
+                type="text"
+                id="cuisine"
+                placeholder="Cuisine">
+
+        <input
+                type="text"
+                id="address"
+                placeholder="Address">
+
+        <input
+                type="number"
+                id="deliveryFee"
+                placeholder="Delivery Fee">
+
+        <input
+                type="number"
+                id="deliveryTime"
+                placeholder="Delivery Time (Minutes)">
+
+        <input
+                type="text"
+                id="imageUrl"
+                placeholder="Image URL">
+
+        <input
+                type="time"
+                id="openingTime">
+
+        <input
+                type="time"
+                id="closingTime">
+
+        <input
+                type="number"
+                step="0.000001"
+                id="latitude"
+                placeholder="Latitude">
+
+        <input
+                type="number"
+                step="0.000001"
+                id="longitude"
+                placeholder="Longitude">
+
+        <select id="status">
+
+            <option value="ACTIVE">ACTIVE</option>
+
+            <option value="INACTIVE">INACTIVE</option>
+
+        </select>
+
+        <button onclick="saveRestaurant()">
+
+            Save Restaurant
+
+        </button>
+
+    </div>
+
+    <br>
+
+    <div class="preview">
+
+        <img
+                id="previewImage"
+                src="https://via.placeholder.com/350x220?text=Restaurant+Image"
+                alt="Restaurant Image">
+
+    </div>
+
+    <br>
+
+    <input
+
+            type="text"
+
+            id="search"
+
+            placeholder="Search Restaurant"
+
+            onkeyup="searchRestaurant()">
+
+    <br><br>
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Image</th>
+
+            <th>Name</th>
+
+            <th>Cuisine</th>
+
+            <th>Phone</th>
+
+            <th>Delivery</th>
+
+            <th>Status</th>
+
+            <th>Open</th>
+
+            <th>Actions</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody id="restaurantTable">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+document.getElementById("imageUrl").addEventListener("keyup",function(){
+
+    const url=this.value;
+
+    if(url.trim()!=""){
+
+        document.getElementById("previewImage").src=url;
+
+    }
+
+});
+
+</script>
+
+<script src="js/api.js"></script>
+
+<script src="js/restaurant.js"></script>
+
+</body>
+
+</html>

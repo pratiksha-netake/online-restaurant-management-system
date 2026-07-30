@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Order Successful</title>
+
+    <link rel="stylesheet"
+          href="../css/user-style.css">
+
+    <link rel="stylesheet"
+          href="../css/order-success.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<header>
+
+<a href="../user-home.html" class="back-btn">← Back</a>
+
+    <div class="logo">
+
+        FoodExpress
+
+    </div>
+
+    <nav>
+
+        <a href="../user-home.html">
+
+            Home
+
+        </a>
+
+        <a href="restaurants-list.html">
+
+            Restaurants
+
+        </a>
+
+        <a href="shopping-cart.html">
+
+            Cart
+
+        </a>
+
+        <a href="my-orders.html">
+
+            My Orders
+
+        </a>
+
+    </nav>
+
+</header>
+
+<section class="success-container">
+
+    <div class="success-card">
+
+        <div class="checkmark">
+
+            ✓
+
+        </div>
+
+        <h1>
+
+            Order Placed Successfully!
+
+        </h1>
+
+        <p>
+
+            Thank you for ordering with FoodExpress.
+
+        </p>
+
+        <h3>
+
+            Order ID :
+            <span id="orderId">
+
+            </span>
+
+        </h3>
+
+        <h3 class="payment">
+
+            Payment Successful
+
+        </h3>
+
+        <div class="buttons">
+
+            <button
+                    onclick="continueShopping()">
+
+                Continue Shopping
+
+            </button>
+
+            <button
+                    class="secondary"
+                    onclick="viewOrders()">
+
+                View My Orders
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="../js/order-success.js"></script>
+
+</body>
+
+</html>

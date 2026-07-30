@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/images/favicon.ico">
+
+<title>FoodExpress Login</title>
+
+<link rel="stylesheet" href="/css/login.css">
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+<div class="left">
+
+<h1>FoodExpress</h1>
+
+<p>
+Order food from your favourite restaurants.
+</p>
+
+<img src="/images/login-food.png" alt="Food">
+
+</div>
+
+
+<div class="right">
+
+<h2>Login</h2>
+
+<p class="subtitle">
+Enter your mobile number
+</p>
+
+<input
+type="text"
+id="phone"
+placeholder="10 Digit Mobile Number">
+
+<button onclick="sendOtp()">
+Send OTP
+</button>
+
+<p id="message"></p>
+
+</div>
+
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+
+</body>
+
+</html>

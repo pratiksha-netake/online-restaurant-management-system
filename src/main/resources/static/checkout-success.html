@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>
+Order Success
+</title>
+
+
+<link rel="stylesheet"
+href="../css/user-style.css">
+
+<link rel="stylesheet"
+href="../css/order-success.css">
+
+
+</head>
+
+
+<body>
+
+
+
+<div class="success-box">
+
+
+<h1>
+
+🎉 Order Placed Successfully
+
+</h1>
+
+
+
+<h2 id="orderId">
+
+</h2>
+
+
+
+<p>
+
+Your order has been received.
+
+</p>
+
+
+
+
+<div>
+
+
+<a href="my-orders.html">
+
+View My Orders
+
+</a>
+
+
+<a href="restaurants-list.html">
+
+Continue Shopping
+
+</a>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+<script>
+
+
+const id =
+localStorage.getItem("orderId");
+
+
+document.getElementById(
+"orderId"
+).innerHTML =
+"Order ID : #"+id;
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

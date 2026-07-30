@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Restaurant Menu</title>
+
+    <link rel="stylesheet" href="../css/user-style.css">
+    <link rel="stylesheet" href="../css/food-menu.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <a href="restaurants-list.html" class="back-btn">
+        ← Back
+    </a>
+
+
+    <div class="logo">
+
+        FoodExpress
+
+    </div>
+
+
+    <nav>
+
+        <a href="../user-home.html">
+            Home
+        </a>
+
+
+        <a href="restaurants-list.html">
+            Restaurants
+        </a>
+
+
+        <a href="shopping-cart.html">
+            Cart
+        </a>
+
+
+        <a href="my-orders.html">
+            My Orders
+        </a>
+
+
+    </nav>
+
+
+</header>
+
+
+
+<!-- Restaurant Information -->
+
+<section class="restaurant-header">
+
+
+    <h1 id="restaurantName">
+
+        Loading Restaurant...
+
+    </h1>
+
+
+    <p id="restaurantCuisine"></p>
+
+
+    <p id="restaurantAddress"></p>
+
+
+</section>
+
+
+
+
+<!-- Menu Filters -->
+
+<section class="filter">
+
+
+    <button onclick="loadAllMenu()">
+
+        All Items
+
+    </button>
+
+
+
+    <button onclick="loadVegMenu()">
+
+        Veg Only
+
+    </button>
+
+
+
+</section>
+
+
+
+
+
+<!-- MENU ITEMS FROM DATABASE -->
+
+<section>
+
+
+    <div
+
+        id="menuContainer"
+
+        class="menu-grid">
+
+
+        <!-- Menu items will load here -->
+
+    </div>
+
+
+</section>
+
+
+
+
+
+<script src="/js/api.js"></script>
+
+<script src="/js/user-api.js"></script>
+
+<script src="/js/food-menu.js"></script>
+
+
+</body>
+
+</html>
