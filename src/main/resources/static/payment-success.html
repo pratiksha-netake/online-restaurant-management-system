@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Successful</title>
+
+    <link rel="stylesheet"
+          href="css/payment-success.css">
+
+</head>
+
+<body>
+
+<div class="success-card">
+
+    <div class="success-icon">
+
+        ✔
+
+    </div>
+
+    <h1>
+
+        Payment Successful
+
+    </h1>
+
+    <p>
+
+        Thank you for your order.
+
+    </p>
+
+    <div class="payment-details">
+
+        <p>
+
+            <strong>Payment ID :</strong>
+
+            <span id="paymentId"></span>
+
+        </p>
+
+        <p>
+
+            <strong>Order ID :</strong>
+
+            <span id="orderId"></span>
+
+        </p>
+
+        <p>
+
+            <strong>Amount :</strong>
+
+            ₹<span id="amount"></span>
+
+        </p>
+
+        <p>
+
+            <strong>Payment Method :</strong>
+
+            <span id="method"></span>
+
+        </p>
+
+    </div>
+
+    <button
+        onclick="viewReceipt()">
+
+        View Receipt
+
+    </button>
+
+    <button
+        onclick="goOrders()"
+        class="secondary">
+
+        My Orders
+
+    </button>
+
+</div>
+
+<script src="js/payment-success.js"></script>
+
+</body>
+
+</html>

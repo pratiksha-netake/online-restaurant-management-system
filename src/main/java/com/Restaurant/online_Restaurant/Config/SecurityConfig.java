@@ -56,6 +56,11 @@ public class SecurityConfig {
                         "/order-details.html",
                         "/add-review.html",
                         "/category-food.html",
+                        
+                        
+                        "/user-payment.html",
+                        "/payment-success.html",
+                        "/payment-receipt.html",
 
                         // ADMIN HTML
                         "/dashboard.html",

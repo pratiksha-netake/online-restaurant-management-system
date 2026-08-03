@@ -1,167 +1,91 @@
-const BASE_URL = "http://localhost:8080";
+window.onload = function(){
 
+    const restaurantId =
+    localStorage.getItem("restaurantId");
 
-const USER_ID = 1;
-// Later replace with logged-in user id
+    if(!restaurantId){
 
+        alert("Restaurant not found");
 
+        window.location.href =
+        "my-orders.html";
 
+    }
 
-// ============================
-// SUBMIT REVIEW
-// ============================
+}
 
 
 async function submitReview(){
 
+    const restaurantId =
+    localStorage.getItem("restaurantId");
 
+    const userId =
+    localStorage.getItem("userId");
 
-const restaurantId =
-document.getElementById(
-"restaurantId"
-).value;
+    const rating =
+    document.getElementById("rating").value;
 
+    const comment =
+    document.getElementById("comment").value;
 
+    const token =
+    localStorage.getItem("accessToken");
 
-const rating =
-document.getElementById(
-"rating"
-).value;
 
+    const review={
 
+        restaurantId:restaurantId,
+        userId:userId,
+        rating:rating,
+        comment:comment
 
-const comment =
-document.getElementById(
-"comment"
-).value.trim();
+    };
 
 
+    try{
 
+        const response =
+        await fetch(
 
+            `${BASE_URL}/reviews`,
 
+            {
 
-if(restaurantId===""){
+                method:"POST",
 
+                headers:{
 
-alert(
-"Enter restaurant id"
-);
+                    "Content-Type":"application/json",
 
+                    "Authorization":
+                    "Bearer "+token
 
-return;
+                },
 
+                body:JSON.stringify(review)
 
-}
+            }
 
+        );
 
+        if(!response.ok){
 
+            throw new Error();
 
+        }
 
+        alert("Review Added Successfully");
 
+        window.location.href =
+        "my-orders.html";
 
-const review = {
+    }
 
+    catch(error){
 
-    userId : USER_ID,
+        alert("Unable to add review");
 
-    restaurantId : Number(restaurantId),
-
-    rating : Number(rating),
-
-    comment : comment,
-
-    createdAt : new Date()
-
-
-
-};
-
-
-
-
-
-
-try{
-
-
-
-const response =
-await fetch(
-
-`${BASE_URL}/reviews`,
-
-{
-
-method:"POST",
-
-
-headers:{
-
-"Content-Type":"application/json"
-
-},
-
-
-body:
-JSON.stringify(review)
-
-
-}
-
-);
-
-
-
-
-
-if(response.ok){
-
-
-
-alert(
-"Review submitted successfully"
-);
-
-
-
-window.location.href =
-"my-orders.html";
-
-
-
-}
-
-else{
-
-
-alert(
-"Unable to submit review"
-);
-
-
-}
-
-
-
-
-
-}
-catch(error){
-
-
-
-console.error(error);
-
-
-
-alert(
-"Server error"
-);
-
-
-
-}
-
-
+    }
 
 }

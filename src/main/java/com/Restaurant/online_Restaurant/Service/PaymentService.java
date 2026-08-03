@@ -36,9 +36,11 @@ public class PaymentService {
 	            .orElseThrow(() ->
 	            new RuntimeException("Order not found"));
 
+	    if(order.getStatus() == OrderStatus.DELIVERED) {
+	        throw new RuntimeException("Order is already delivered.");
+	    }
 
-
-	    if(order.getStatus()!=OrderStatus.ACCEPTED){
+	    if(order.getStatus()!=OrderStatus.CONFIRMED){
 
 	        throw new RuntimeException(
 	        "Restaurant has not accepted the order yet");

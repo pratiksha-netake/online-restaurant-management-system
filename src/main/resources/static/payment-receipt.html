@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Receipt</title>
+
+    <link rel="stylesheet"
+          href="css/payment-receipt.css">
+
+</head>
+
+<body>
+
+<div class="receipt">
+
+    <h1>
+
+        FoodExpress
+
+    </h1>
+
+    <h2>
+
+        Payment Receipt
+
+    </h2>
+
+    <hr>
+
+    <div class="row">
+
+        <span>Payment ID</span>
+
+        <span id="paymentId"></span>
+
+    </div>
+
+    <div class="row">
+
+        <span>Order ID</span>
+
+        <span id="orderId"></span>
+
+    </div>
+
+    <div class="row">
+
+        <span>User ID</span>
+
+        <span id="userId"></span>
+
+    </div>
+
+    <div class="row">
+
+        <span>Payment Method</span>
+
+        <span id="paymentMethod"></span>
+
+    </div>
+
+    <div class="row">
+
+        <span>Status</span>
+
+        <span id="paymentStatus"></span>
+
+    </div>
+
+    <div class="row">
+
+        <span>Amount Paid</span>
+
+        <span>
+
+            ₹<span id="amount"></span>
+
+        </span>
+
+    </div>
+
+    <div class="row">
+
+        <span>Date & Time</span>
+
+        <span id="paymentTime"></span>
+
+    </div>
+
+    <hr>
+
+    <div class="footer">
+
+        Thank You For Ordering With FoodExpress ❤️
+
+    </div>
+
+    <button onclick="downloadReceipt()">
+
+        Download Receipt
+
+    </button>
+
+    <button
+            class="secondary"
+            onclick="backOrders()">
+
+        Back To My Orders
+
+    </button>
+
+</div>
+
+<script src="js/payment-receipt.js"></script>
+
+</body>
+
+</html>

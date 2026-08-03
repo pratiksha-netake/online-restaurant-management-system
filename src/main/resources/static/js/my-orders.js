@@ -1,76 +1,36 @@
 console.log("my-orders.js loaded");
 
 
-// ===============================
-// LOAD ORDERS
-// ===============================
+
 
 window.onload = loadMyOrders;
 
 
+async function loadMyOrders() {
 
-async function loadMyOrders(){
+    try {
 
+        const userId = localStorage.getItem("userId");
 
-    try{
+        console.log("User ID:", userId);
 
+        const orders = await getData(`/orders/user/${userId}`);
 
-        const userId =
-        localStorage.getItem("userId");
-
-
-        if(!userId){
-
-            console.error("User ID not found");
-
-            return;
-
-        }
-
-
-
-        const orders =
-        await getData(
-            `/orders/user/${userId}`
-        );
-
-
+        console.log("Orders:", orders);
 
         displayOrders(orders);
 
+    } catch (error) {
 
-
-    }
-    catch(error){
-
-
-        console.error(error);
-
-
-        document.getElementById(
-            "ordersList"
-        ).innerHTML = `
-
-        <h2>
-        Unable to load orders
-        </h2>
-
-        `;
-
+        console.error("Load Orders Error:", error);
 
     }
-
 
 }
 
 
 
 
-
-
-// ===============================
-// DISPLAY ORDERS
-// ===============================
 
 
 function displayOrders(orders){
@@ -144,7 +104,6 @@ function displayOrders(orders){
 
 
 
-
             <div class="order-info">
 
 
@@ -172,6 +131,7 @@ function displayOrders(orders){
                 <p class="amount">
 
                 <b>Total Amount:</b>
+
                 ₹${order.totalAmount}
 
                 </p>
@@ -205,6 +165,7 @@ function displayOrders(orders){
 
 
 
+
             ${
                 order.status === "PENDING"
 
@@ -230,8 +191,10 @@ function displayOrders(orders){
 
 
 
+
+
             ${
-                order.status === "ACCEPTED"
+                order.status === "CONFIRMED"
 
                 ?
 
@@ -262,6 +225,32 @@ function displayOrders(orders){
 
 
 
+			${
+			    order.status === "DELIVERED"
+
+			    ?
+
+			    `
+
+			    <button
+			        class="review-btn"
+			        onclick="
+			        addReview(
+			            ${order.restaurantId},
+			            ${order.id}
+			        )">
+
+			        ⭐ Add Review
+
+			    </button>
+
+			    `
+
+			    :
+
+			    ""
+
+			}
 
 
 
@@ -292,6 +281,8 @@ function displayOrders(orders){
                 ""
 
             }
+
+
 
 
 
@@ -393,144 +384,33 @@ function displayItems(items){
 
 
 // ===============================
-// PAYMENT AFTER ACCEPT
+// OPEN PAYMENT PAGE
 // ===============================
 
 
-async function payOrder(orderId,amount){
+function payOrder(orderId, amount){
 
 
 
-    try{
+    // Save order details
 
+    localStorage.setItem(
+        "orderId",
+        orderId
+    );
 
-        const userId =
-        localStorage.getItem("userId");
 
+    localStorage.setItem(
+        "amount",
+        amount
+    );
 
 
-        const token =
-        localStorage.getItem("accessToken");
 
+    // Go to payment selection page
 
-
-        const method =
-        "Cash On Delivery";
-
-
-
-
-        const response =
-        await fetch(
-
-        `${BASE_URL}/payments/create?orderId=${orderId}&userId=${userId}&amount=${amount}&method=${method}`,
-
-        {
-
-            method:"POST",
-
-            headers:{
-
-                "Authorization":
-                "Bearer "+token
-
-            }
-
-        }
-
-        );
-
-
-
-
-
-        if(!response.ok){
-
-
-            const error =
-            await response.text();
-
-
-            alert(error);
-
-
-            return;
-
-        }
-
-
-
-
-
-        const payment =
-        await response.json();
-
-
-
-
-
-        const completeResponse =
-        await fetch(
-
-        `${BASE_URL}/payments/complete/${payment.id}?success=true`,
-
-        {
-
-            method:"POST",
-
-            headers:{
-
-                "Authorization":
-                "Bearer "+token
-
-            }
-
-        }
-
-        );
-
-
-
-
-
-        if(!completeResponse.ok){
-
-
-            alert(
-            "Payment failed"
-            );
-
-
-            return;
-
-        }
-
-
-
-        alert(
-        "Payment successful"
-        );
-
-
-
-        loadMyOrders();
-
-
-
-    }
-
-    catch(error){
-
-
-        console.error(error);
-
-
-        alert(
-        "Payment failed"
-        );
-
-
-    }
+    window.location.href =
+    "user-payment.html";
 
 
 }
@@ -609,9 +489,7 @@ async function cancelOrder(orderId){
 
 
 
-// ===============================
-// DATE FORMAT
-// ===============================
+
 
 
 function formatDate(date){
@@ -629,5 +507,22 @@ function formatDate(date){
     return new Date(date)
     .toLocaleString();
 
+
+}
+
+function addReview(restaurantId, orderId){
+
+    localStorage.setItem(
+        "restaurantId",
+        restaurantId
+    );
+
+    localStorage.setItem(
+        "orderId",
+        orderId
+    );
+
+    window.location.href =
+    "add-review.html";
 
 }

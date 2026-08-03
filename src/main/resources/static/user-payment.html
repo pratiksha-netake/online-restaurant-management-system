@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Payment</title>
+
+    <link rel="stylesheet"
+          href="css/user-payment.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <a href="my-orders.html" class="back-btn">
+        ← Back
+    </a>
+
+    <h2>Payment</h2>
+
+</header>
+
+<div class="payment-container">
+
+    <div class="order-summary">
+
+        <h3>Order Summary</h3>
+
+        <p>
+
+            <strong>Order ID :</strong>
+
+            <span id="orderId"></span>
+
+        </p>
+
+        <p>
+
+            <strong>Total Amount :</strong>
+
+            ₹<span id="amount"></span>
+
+        </p>
+
+    </div>
+
+    <div class="payment-method">
+
+        <h3>Select Payment Method</h3>
+
+        <label>
+
+            <input
+                type="radio"
+                name="method"
+                value="UPI"
+                checked>
+
+            UPI
+
+        </label>
+
+        <label>
+
+            <input
+                type="radio"
+                name="method"
+                value="Credit Card">
+
+            Credit Card
+
+        </label>
+
+        <label>
+
+            <input
+                type="radio"
+                name="method"
+                value="Debit Card">
+
+            Debit Card
+
+        </label>
+
+        <label>
+
+            <input
+                type="radio"
+                name="method"
+                value="Cash On Delivery">
+
+            Cash On Delivery
+
+        </label>
+
+    </div>
+
+    <button
+            onclick="makePayment()"
+            class="pay-btn">
+
+        Pay Now
+
+    </button>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/user-payment.js"></script>
+
+</body>
+</html>
